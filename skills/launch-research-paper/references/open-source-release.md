@@ -1,0 +1,79 @@
+# Stage 4 — Release code, data, and containers (private first)
+
+## Decide what goes where
+
+| Artifact | Home | Notes |
+|---|---|---|
+| Benchmark runner, evaluator, checkers, adapters, analysis tools, docs, leaderboard | GitHub repository | Code only; no data, no outputs |
+| Task inputs, annotations, splits, dataset card | Hugging Face dataset(s) | Split repositories by access level |
+| Runtime images | GitHub Container Registry or Docker Hub | Only software you may redistribute |
+| Project page | Static site (GitHub Pages or custom domain) | See `project-page.md` |
+
+Usually do not release: model or agent outputs unless the author wants them, internal results
+branches, experiment scripts, configurations the paper does not describe, and logs.
+
+## The repository must not contradict the paper
+
+- Default configurations equal the paper's main setting (harness versions, effort, budgets,
+  context limits). Do not ship variants the paper does not describe.
+- Numbers on the leaderboard, metric definitions and weights, task counts, splits, source counts,
+  and method lists match the paper. Produce a list of every item that was changed to match.
+- If a paper-specified setting does not work technically, report it privately to the author;
+  do not document the discrepancy in the public repository without approval.
+
+## Remove internal identity from the public copy
+
+- Hide internal version strings (scorer revisions, annotation revisions) behind neutral names
+  such as "evaluator v1.0". Rename consistently in code and data; changing only one side breaks
+  format checks.
+- If integrity hashes or provenance fingerprints are not wanted in public, remove those fields and
+  their checks in the public copy only; keep real scoring computation, thresholds, and necessary
+  format checks. Keep the internal frozen package unchanged.
+- Prove equivalence after every such change: score a representative set of existing submissions
+  with the original evaluator and data and with the public ones; totals and every component must
+  match for each task. Cover several models, every simulator or setting available, every access
+  tier of the data, and edge cases (gate failures, invalid submissions, tasks with and without the
+  optional components). Also compare auxiliary tools' outputs line by line. Where a setting has no
+  local submissions, compare the values its loaders read.
+- Audit that numeric constants in the code did not change (an AST pass over all source files is
+  cheap).
+- Check git history, all refs, release assets, and LFS objects for data that must not be public.
+  If any exists, publish from a fresh history.
+
+## Data licenses per asset
+
+- Determine the license of each file from its source dataset, not per task: a task's photo and
+  its annotations can come from different datasets with different terms.
+- Typical tiers: openly licensed sources (for example CC BY 4.0) public; non-commercial sources
+  public with the non-commercial terms stated; sources whose terms forbid redistribution offered
+  through gated access to users who accept those terms.
+- Hugging Face gating applies to a whole dataset repository, so split public and gated content into
+  separate repositories, use manual approval with a checkbox for the upstream terms, and state in
+  the split files which tasks live where.
+- Shared files that mix tasks from several sources must be filtered per tier; strip internal
+  provenance (paths, authors' notes) while keeping every field the scorer reads.
+
+## Containers
+
+- Push images only for software you may redistribute. For runtimes whose license forbids
+  redistribution, publish a Dockerfile that reproduces the frozen environment (pinned base, pinned
+  package versions) and let users build it. Prefer reproducing the exact experimental
+  environment over switching to a different official base image.
+- Tag images with the public version names, not internal ones. Push privately first.
+
+## Credentials and network
+
+- Keep tokens in runtime files (mode 600) on the machine that uses them; share the path, never the
+  value; delete them after use; recommend rotating tokens that appeared in chat.
+- If a host cannot reach a registry or hub, do not change global proxy settings. Start a separate
+  local proxy instance on its own port, probe nodes for the target host, and expose it to the
+  remote machine through an SSH reverse tunnel used only via per-command `HTTPS_PROXY`. Use
+  resumable uploads; the tunnel depends on the local machine staying online.
+
+## Gate checklist
+
+- [ ] Repository, datasets, and images exist privately and match the paper.
+- [ ] Equivalence report: identical scores and tool outputs on the representative set.
+- [ ] Per-asset license table and dataset cards written; gated repository configured.
+- [ ] Scans clean: no internal paths, hosts, tokens, internal version strings, or restricted data,
+      including history.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Launch Research Paper"
+  short_description: "Freeze results, check the paper, release, and announce"
+  default_prompt: "Use $launch-research-paper to plan this paper's launch: freeze results, verify tables, figures and prose, package for arXiv, release code and data privately, then go public and announce."
