@@ -61,6 +61,16 @@ branches, experiment scripts, configurations the paper does not describe, and lo
   environment over switching to a different official base image.
 - Tag images with the public version names, not internal ones. Push privately first.
 
+## Upload scripts
+
+- Report success only after the call actually returned without error; a retry loop that prints
+  "uploaded" after exhausting its attempts hides failures. Raise when all attempts fail.
+- After every upload, list the remote files and compare them with the local tree (count and
+  names). Library APIs change between versions (for example, a bulk-upload helper may not exist
+  in the installed version), so check the method exists before a long run.
+- Renaming a repository keeps its visibility, but every reference to the old id in code, dataset
+  cards, and docs must be updated in the same release.
+
 ## Credentials and network
 
 - Keep tokens in runtime files (mode 600) on the machine that uses them; share the path, never the
