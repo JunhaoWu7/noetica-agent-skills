@@ -54,3 +54,8 @@ the figure scripts to the code repository.
 - [ ] Every number in prose traced and correct; headline claims re-validated.
 - [ ] Author approved every narrative change.
 - [ ] Clean compile: no undefined references, no new overfull boxes, page count as expected.
+
+When judging warnings, compile from a fresh copy of the source (no stale build directory) and check
+the compiler's exit status and the produced page count before trusting "no warnings"; a failed
+compile or a cached build can hide or invent overfull boxes. Overfull boxes that do not show in the
+rendered page can be left as they are if the author accepts the look.
