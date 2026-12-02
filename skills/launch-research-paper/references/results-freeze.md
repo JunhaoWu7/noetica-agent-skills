@@ -15,6 +15,9 @@
 - Keep a gap ledger (task, setting, round, status, source, note) that lists every cell that is
   missing, unscored, provisional, or filled by an exception. Keep it current; remove rows when
   fixed; flip stale "provisional" flags at the source when the author finalizes a cell.
+- Match ledger rows by the full identity key (environment, run setting, round, answer id), not by
+  directory or manifest names; where names differ, keep an explicit mapping. "Fixed upstream"
+  counts only once you can point to the row, the field source, and the commit.
 
 ## Decide reruns by cause, not by score
 
@@ -33,14 +36,31 @@
   returned by the API, effort level, time limit, resources, image. Record any unavoidable
   difference (host, rebuilt image, gateway) in a configuration-differences note.
 
+## Run reruns safely
+
+- Size concurrency from CPU, memory, disk, and GPU together, including peaks from checkpoint
+  copies, sealing exports, and later scoring. Leave headroom and spread work evenly over devices;
+  the number of GPUs is not a safe concurrency on its own.
+- When the author replaces a credential mid-run, check what running controllers and derived
+  configs have cached. Stop the old batch, keep its records, and start a new, separately named
+  batch that reads the new credential; never merge the two into one run.
+
 ## Migrate carefully
 
 - Before replacing rows, recompute the current published summaries from the branch and assert they
   reproduce exactly; then apply the change and recompute.
 - Replace rows in place for all coupled tables (scores, runs, diagnostics, reproduction, robot or
   auxiliary tests, checkpoints) so every table refers to the same answer.
+- After an incremental replacement, assert that every auxiliary table has exactly
+  `tasks × records per task` rows and that each task's answer id matches the main score table.
+  Partial migrations (only the replaced tasks written) surface only when a figure script asserts
+  full row counts.
 - Use the original tools to compute auxiliary tables; if formatting differs from earlier recovered
   rows, verify values are equal before replacing them with the canonical output.
+- Separate scoring failures, gate rejections, complete scores, and exporter crashes. When the
+  table contract allows empty components, keep total, gate, status, and reason and leave the
+  components missing rather than writing 0. If a valid score already exists, fix the exporter
+  instead of rescoring.
 - Collaborators may push to the same branch: fetch first, rebase your change on their latest,
   and never delete rows you did not create.
 - Scan every commit for internal paths, hostnames, tokens, and hidden-truth files before pushing.
@@ -51,4 +71,5 @@
 - [ ] Summaries recompute exactly from per-task tables.
 - [ ] Gap ledger reviewed with the author; each gap fixed, accepted, or ruled out.
 - [ ] Auxiliary data needed by figures (checkpoints, robot tests, token counts) exists in the
-      snapshot for the selected answers, so figures reproduce from the snapshot alone.
+      snapshot for the selected answers with full row counts, so figures reproduce from the
+      snapshot alone.

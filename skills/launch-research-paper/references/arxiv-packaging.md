@@ -51,9 +51,10 @@ Problems there do not show in the PDF.
   who already publishes in that category can endorse.
 - Comments field: page count and project page link only, no venue name.
 - Choose the primary category by the paper's main community and cross-list the others.
-- Plan the submission against the daily cutoff so the announcement lands on the intended day, and
-  hold the coordinated launch until the id exists; then fill the id into the page, README, data
-  card, and BibTeX.
+- The id is not available at submission; it arrives with the announcement after the daily cutoff.
+  Plan the submission against the cutoff so the announcement lands on the intended day. The page,
+  code, and dataset can go live first with their final addresses; fill the arXiv id into the
+  page, README, data card, and BibTeX once it exists.
 
 ## Policies
 
