@@ -6,6 +6,18 @@
   own the final merge. Work on a separate branch or worktree of the paper repository; never push
   to the shared paper remote until verification and author approval are done.
 - Ask the editor for a change log: file, location, old value, new value, source and formula.
+- Apply the author's style rules exactly to the scope they name. A rule such as "no parentheses"
+  for prose does not extend to math, citations, or tables; when the scope is unclear, ask
+  before editing.
+- Use the full official model names everywhere (paper, page, README, data card, images), with the
+  exact version string the provider uses. Shorten only where layout forces it and say so to the
+  author.
+- Order rows in result tables by rank unless the paper's grouping needs another order, and keep
+  the same order in figures and legends.
+- When results change late (reruns absorbed after a draft), update every table, figure, and
+  sentence, and describe the procedure neutrally in the paper (for example "every run is checked
+  and runs affected by provider-side failures are re-run under the identical configuration").
+  Do not add defensive wording about individual runs.
 
 ## Update tables and figures from the snapshot
 

@@ -27,6 +27,11 @@
   repositories may not support free Pages hosting, so decide between a public repository with
   Pages and a custom domain before launch day.
 - Use absolute URLs for social preview images (`og:image`) once the domain is known.
+- A GitHub organization site lives in a public repository named `<org>.github.io`; the code and
+  dataset can stay under personal accounts.
+- Put scoring explanations behind a "How we score" button or panel rather than a note under the
+  table.
+- "Coming soon" rows are public promises. Keep them only for runs that are actually in progress.
 
 ## Gate checklist
 

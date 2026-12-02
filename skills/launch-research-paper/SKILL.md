@@ -67,6 +67,11 @@ Read `references/promotion.md`. Flip visibility in a fixed order (data → code 
 arXiv links → posts), verify every link from a logged-out browser, then publish announcements
 whose claims are copied from the paper.
 
+## After launch
+
+Read `references/post-launch.md`. Run the launch-day audit (links, assets, scores across
+platforms, anonymous image pulls), and use its checklist when adding models after the paper.
+
 ## Delegating
 
 Large launches benefit from separate roles: a data owner who reruns and migrates results, a writer

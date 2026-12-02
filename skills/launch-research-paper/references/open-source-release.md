@@ -60,6 +60,14 @@ branches, experiment scripts, configurations the paper does not describe, and lo
   package versions) and let users build it. Prefer reproducing the exact experimental
   environment over switching to a different official base image.
 - Tag images with the public version names, not internal ones. Push privately first.
+- Use one tag convention for every variant (`<version>-<harness>`), and build every variant with
+  the same build script. Image labels and metadata are public too; give them neutral names.
+- If the Docker daemon cannot reach the registry, `docker save` the image and push the tarball
+  with a registry client such as `crane` through a per-command proxy, then assemble the
+  multi-platform index explicitly. The pushed config digest may differ from the local image id
+  (snapshotter differences); verify layers, environment, and entrypoint instead.
+- Registry visibility is often settable only in the web interface. After flipping it, confirm
+  anonymous access by requesting a pull token without credentials and listing the tags.
 
 ## Upload scripts
 
@@ -70,6 +78,33 @@ branches, experiment scripts, configurations the paper does not describe, and lo
   in the installed version), so check the method exists before a long run.
 - Renaming a repository keeps its visibility, but every reference to the old id in code, dataset
   cards, and docs must be updated in the same release.
+
+## Trim the public repository
+
+- List every file under `docs/` and every top-level script, and ask for each one whether an
+  external user needs it to run, extend, or cite the benchmark. Delete development notes,
+  internal design discussions, demo or gallery scripts, and scoring variants the paper does not
+  report. Do this before launch; every later deletion costs another history rewrite.
+- Keep docs short and factual: one place per fact, no defensive explanations, no notes about how
+  a value was chosen. Model-specific settings belong in one configuration table, not in extra
+  paragraphs.
+- Scan free-text fields in data, not only code: notes, descriptions, and comments inside JSON
+  often carry internal version labels, tool names, or draft history. Rewrite those strings, assert
+  every non-string value is unchanged, update manifests (sizes, checksums), and rescore a few
+  tasks to prove scores did not move.
+- When a delegate is interrupted, inspect its uncommitted changes before continuing; for code,
+  an AST comparison shows whether edits touched only comments and docstrings.
+
+## Public history
+
+- Publish code, page, and dataset each as a single clean commit with a neutral author identity
+  (for example a team name with a no-reply address). Keep the full development history in a
+  separate private archive repository.
+- Small fixes after launch can go in as normal commits. When the author asks to clean history,
+  rebuild a single commit from the current tree (`git checkout --orphan`, commit, force-push) and,
+  for Hugging Face, use the hub's history squash API. Compare the file list before and after.
+- Pushing commits that touch CI workflow files requires a token with workflow scope; SSH avoids
+  the issue.
 
 ## Credentials and network
 
