@@ -13,7 +13,7 @@
   <a href="https://github.com/JunhaoWu7/noetica-agent-skills/actions/workflows/validate.yml"><img src="https://github.com/JunhaoWu7/noetica-agent-skills/actions/workflows/validate.yml/badge.svg" alt="Skill validation"></a>
   <img src="https://img.shields.io/badge/Codex-default-102A43" alt="Codex default">
   <img src="https://img.shields.io/badge/Claude_Code-supported-5E4B3C" alt="Claude Code supported">
-  <img src="https://img.shields.io/badge/Skills-11-2B8A7E" alt="11 agent skills">
+  <img src="https://img.shields.io/badge/Skills-14-2B8A7E" alt="14 agent skills">
 </p>
 
 ## Noetica 是什么
@@ -58,6 +58,9 @@ cd noetica-agent-skills
 | [`systematic-debugging`](skills/systematic-debugging/SKILL.md) | 遇到 bug、测试失败、异常行为，在提出修复前 | 四阶段根因排查流程，先定位根因再改 |
 | [`verification-before-completion`](skills/verification-before-completion/SKILL.md) | 准备声称"完成/修复/通过"或提交 PR 之前 | 必须先跑验证命令并核对输出，才能下结论 |
 | [`anti-defensive-writing`](skills/anti-defensive-writing/SKILL.md) | 写或改论文、摘要、引言、结论、技术方案与 SOP，想让文字更直接、少免责与对冲 | 删去不提供信息的免责声明和层层保留，保留真正影响结论的限定，不夸大、不补造证据 |
+| [`frontend-design`](skills/frontend-design/SKILL.md) | 做新界面或改造现有界面时的视觉设计：审美方向、字体排版、避免模板化的默认样式 | 有明确设计方向的前端代码 |
+| [`web-artifacts-builder`](skills/web-artifacts-builder/SKILL.md) | 用 React、Tailwind、shadcn/ui 搭多组件的单文件 HTML 页面，打包成可直接打开的成品 | 打包好的单文件 HTML |
+| [`webapp-testing`](skills/webapp-testing/SKILL.md) | 用 Playwright 测本地 Web 应用：启动服务、点页面、截图、看浏览器日志 | 自动化测试脚本、截图与日志 |
 
 <p align="center">
   <img src="docs/images/noetica-workflow.svg" alt="Noetica turns a plain-language request into figures and HTML reports" width="100%">
@@ -144,6 +147,7 @@ git pull --ff-only
 .
 ├── skills/
 │   ├── anti-defensive-writing/
+│   ├── frontend-design/
 │   ├── generate-html-report/
 │   ├── launch-research-paper/
 │   ├── literature-review/
@@ -153,7 +157,9 @@ git pull --ff-only
 │   ├── start-research-paper/
 │   ├── systematic-debugging/
 │   ├── verification-before-completion/
-│   └── verify-research-results/
+│   ├── verify-research-results/
+│   ├── web-artifacts-builder/
+│   └── webapp-testing/
 ├── docs/images/                    # Noetica 品牌与工作流图片
 ├── scripts/validate-skills.py      # 全仓库 Skill 校验
 ├── tests/test-install.sh           # 双平台安装与冲突保护测试
@@ -197,3 +203,5 @@ git diff --check
 `systematic-debugging` 和 `verification-before-completion` 来自 [`obra/superpowers`](https://github.com/obra/superpowers) 的 `skills/` 目录，MIT 许可，Copyright (c) 2025 Jesse Vincent。许可证全文随各 Skill 的 `LICENSE` 一同分发。导入时未记录具体提交号。详情见各自的 `references/source.md`。
 
 如需与上游同步，先核对上游当前版本与本仓库副本的差异，再更新 `SKILL.md` 和 `references/source.md` 中的版本号。
+
+`frontend-design`、`web-artifacts-builder` 和 `webapp-testing` 来自 [`anthropics/skills`](https://github.com/anthropics/skills) 的提交 `6e83444`，Apache License 2.0。许可证全文随各 Skill 的 `LICENSE.txt` 分发，本地只新增了 `references/source.md`。
