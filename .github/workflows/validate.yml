@@ -10,6 +10,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate shell syntax
-        run: bash -n install.sh tests/test-install.sh skills/generate-html-report/scripts/init-report-center skills/generate-html-report/scripts/test-init skills/serve-web-over-ssh/scripts/web-session skills/init-research-paper/scripts/check-paper-repo.sh skills/init-research-paper/scripts/pdfbuild.sh skills/init-research-paper/scripts/test-check
+        run: bash -n install.sh tests/test-install.sh skills/generate-html-report/scripts/init-report-center skills/generate-html-report/scripts/test-init skills/serve-web-over-ssh/scripts/web-session skills/start-research-paper/scripts/check-paper-repo.sh skills/start-research-paper/scripts/pdfbuild.sh skills/start-research-paper/scripts/test-check
       - name: Run repository tests
         run: make test

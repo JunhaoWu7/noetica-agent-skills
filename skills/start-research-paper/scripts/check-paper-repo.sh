@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check a paper clone against its official template and the layout rules of init-research-paper.
+# Check a paper clone against its official template and the layout rules of start-research-paper.
 # Usage: check-paper-repo.sh <paper-clone> [<unzipped-official-template-dir>]
 # Exit status is non-zero when any check fails.
 set -uo pipefail

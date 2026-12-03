@@ -1,0 +1,4 @@
+interface:
+  display_name: "Start Research Paper"
+  short_description: "Set up a new paper: Overleaf clone, template, guidance, code repo"
+  default_prompt: "Use $start-research-paper to set up this new paper: clone the Overleaf project, verify the official template, restructure it, write AGENTS.md and the writing guide, check the compile, and link the code repository."

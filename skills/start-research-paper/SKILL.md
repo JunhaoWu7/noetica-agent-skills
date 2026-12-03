@@ -1,9 +1,9 @@
 ---
-name: init-research-paper
+name: start-research-paper
 description: Initialize the working setup for a new research paper, from an empty venue template to a synced Overleaf git clone and a linked code repository. Use when starting a new paper or switching an existing draft to a new venue template (ICML, NeurIPS, ICLR, CVPR, CoRL, arXiv preprint), when cloning an Overleaf project over git onto a server, when restructuring a template into main.tex plus sec/ figures/ tables/ notes/, when writing AGENTS.md, README.md and a writing guide that records verified submission rules, when checking that the layout compiles exactly like the official example, or when creating or linking the code repository that will produce the paper's figures and results.
 ---
 
-# Initialize a Research Paper
+# Start a Research Paper
 
 Set up a paper once, carefully, so every later edit by a person or an agent follows the same rules.
 Each stage ends with a gate; do not start the next stage until the gate passes.
