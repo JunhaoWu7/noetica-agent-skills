@@ -1,27 +1,22 @@
 ---
 name: launch-research-paper
-description: Plan and execute the launch of one's own research paper end to end, from freezing results to publicity, adapted to the kind of work (benchmark, method or model, dataset, system or tool, theory). Use when preparing a paper for arXiv or camera-ready, checking that every number in tables, figures, and prose matches one frozen results source, cleaning LaTeX sources for public release, releasing code, models, datasets, or containers, building a project page, or writing announcement posts (X/Twitter, Xiaohongshu, WeChat, Zhihu) for a paper. Also use when deciding how to handle reruns, missing results, licenses of redistributed data, or credentials during a release.
+description: Plan and execute the launch of one's own research paper end to end, from freezing results to publicity, adapted to the kind of work. Use when preparing a paper for arXiv or camera-ready, checking that every number in tables, figures, and prose matches one frozen results source, cleaning LaTeX sources for public release, releasing code, models, datasets, or containers, building a project page, or writing announcement posts (X/Twitter, Xiaohongshu, WeChat, Zhihu) for a paper. Also use when deciding how to handle reruns, missing results, licenses of redistributed data, or credentials during a release.
 ---
 
 # Launch a Research Paper
 
 ## Step 1 — Identify the kind of work
 
-Decide from the paper's main contribution, and confirm with the author when unsure. A paper can
-be several kinds at once (a dataset with a benchmark on it); then read every matching file.
+Decide from the paper's main contribution, and confirm with the author when unsure.
 
 | Kind | Main contribution | Read |
 |---|---|---|
 | Benchmark | Tasks, an evaluator, and results of many systems; usually a leaderboard | `references/types/benchmark.md` |
-| Method or model | A new method, architecture, or trained model compared with baselines | no type file yet |
-| Dataset | New data with collection, annotation, and documentation | no type file yet |
-| System or tool | Software others install and use (library, framework, platform) | no type file yet |
-| Theory or analysis | Proofs, analyses, or studies with little or no released software | no type file yet |
 
 A type file says which stages apply, which artifacts to release, and what is specific to that
-kind of work. Then follow the common stages below; type rules add to them and win where they are
-more specific. Kinds without a type file follow the common stages only. Type files hold only
-lessons from real launches; add one when a launch of that kind produces them.
+kind of work; its rules add to the common stages and win where they are more specific. Other
+kinds follow the common stages only. Type files hold only lessons from real launches; add a row
+and a file when a launch of a new kind produces them.
 
 ## Step 2 — Common stages
 
