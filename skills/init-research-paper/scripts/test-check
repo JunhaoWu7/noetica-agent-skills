@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Self-test for check-paper-repo.sh: a conforming clone passes, a modified style file fails.
+set -euo pipefail
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+tmp=$(mktemp -d)
+trap 'rm -rf -- "${tmp}"' EXIT
+
+template="${tmp}/template"
+remote="${tmp}/remote.git"
+clone="${tmp}/clone"
+mkdir -p "${template}"
+printf '%% venue style\n' >"${template}/venue.sty"
+printf '%% venue bst\n' >"${template}/venue.bst"
+
+git init -q --bare "${remote}"
+git init -q "${clone}"
+cd "${clone}"
+git config user.email test@example.invalid
+git config user.name test
+cp "${template}/venue.sty" "${template}/venue.bst" .
+mkdir -p sec figures tables notes
+printf '\\documentclass{article}\n\\icmltitlerunning{Plain Title}\n' >main.tex
+: >preamble.tex
+: >main.bib
+: >AGENTS.md
+: >notes/WRITING_GUIDE.md
+cp "${SCRIPT_DIR}/pdfbuild.sh" notes/pdfbuild.sh
+cp "${SCRIPT_DIR}/../assets/paper-repo/gitignore" .gitignore
+touch sec/.gitkeep figures/.gitkeep tables/.gitkeep
+git add -A
+git commit -qm init
+git branch -M main
+git remote add origin "${remote}"
+git push -q -u origin main
+
+bash "${SCRIPT_DIR}/check-paper-repo.sh" "${clone}" "${template}" >"${tmp}/pass.log"
+grep -q '^OK    identical to official: venue.sty$' "${tmp}/pass.log"
+! grep -q '^FAIL' "${tmp}/pass.log"
+
+printf '%% edited\n' >>venue.sty
+if bash "${SCRIPT_DIR}/check-paper-repo.sh" "${clone}" "${template}" >"${tmp}/fail.log"; then
+  echo "expected failure for a modified style file" >&2
+  exit 1
+fi
+grep -q '^FAIL  differs from official: venue.sty$' "${tmp}/fail.log"
+git checkout -q -- venue.sty
+
+printf '\\icmltitlerunning{\\TODO{x}}\n' >main.tex
+git commit -qam macro-head
+git push -q
+if bash "${SCRIPT_DIR}/check-paper-repo.sh" "${clone}" "${template}" >"${tmp}/head.log"; then
+  echo "expected failure for a macro in the running head" >&2
+  exit 1
+fi
+grep -q 'running head contains a macro' "${tmp}/head.log"
+
+echo "init-research-paper check test passed"

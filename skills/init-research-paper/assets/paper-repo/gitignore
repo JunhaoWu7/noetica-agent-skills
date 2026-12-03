@@ -1,0 +1,11 @@
+# Local compilation products; source and figure PDFs remain tracked.
+_build/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/main.pdf

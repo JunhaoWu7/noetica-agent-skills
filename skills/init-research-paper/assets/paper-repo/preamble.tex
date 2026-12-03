@@ -1,0 +1,23 @@
+%% Shared writing helpers.
+
+%% Project name, shared across the manuscript and appendix. Use \projectname{} in prose.
+\newcommand{\projectname}{{{PROJECT_NAME}}}
+
+%% Draft notes: change true to false to hide notes and remove highlighting.
+%% Resolve all outstanding notes before submission; hiding is not resolving them.
+\newif\ifshowdraftnotes
+\showdraftnotestrue
+
+\definecolor{draftnotecolor}{HTML}{D92B2B}
+%% Lowercase note keeps its text when notes are hidden; uppercase note disappears.
+\newcommand{\todo}[1]{\ifshowdraftnotes{\color{draftnotecolor}#1}\else#1\fi}
+\newcommand{\TODO}[1]{\ifshowdraftnotes{\normalfont\bfseries\color{draftnotecolor}[TODO: #1]}\fi}
+
+\newcommand{\red}[1]{{\color{red}#1}}
+
+%% Table helpers.
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}

@@ -13,7 +13,7 @@
   <a href="https://github.com/JunhaoWu7/noetica-agent-skills/actions/workflows/validate.yml"><img src="https://github.com/JunhaoWu7/noetica-agent-skills/actions/workflows/validate.yml/badge.svg" alt="Skill validation"></a>
   <img src="https://img.shields.io/badge/Codex-default-102A43" alt="Codex default">
   <img src="https://img.shields.io/badge/Claude_Code-supported-5E4B3C" alt="Claude Code supported">
-  <img src="https://img.shields.io/badge/Skills-4-2B8A7E" alt="4 agent skills">
+  <img src="https://img.shields.io/badge/Skills-5-2B8A7E" alt="5 agent skills">
 </p>
 
 ## Noetica 是什么
@@ -50,6 +50,7 @@ cd noetica-agent-skills
 | [`generate-html-report`](skills/generate-html-report/SKILL.md) | HTML 展示、进展汇报、反馈分析、项目复盘 | 响应式静态报告、指标卡、表格与图文页面 |
 | [`scientific-figure-making`](skills/scientific-figure-making/SKILL.md) | 论文绘图、消融实验、趋势与置信区间、多面板排版 | PDF、SVG 和高分辨率 PNG |
 | [`serve-web-over-ssh`](skills/serve-web-over-ssh/SKILL.md) | 在远程服务器私密预览报告或 Web UI | 持久服务、状态管理与 SSH 转发命令 |
+| [`init-research-paper`](skills/init-research-paper/SKILL.md) | 开新论文：Overleaf 项目 git 克隆到服务器、校验官方模板、拆成 `sec/` 结构、写 AGENTS.md 与写作指南、pdfLaTeX 版式检查、关联代码仓库 | 与官方模板逐字节一致的论文仓库、协作与同步规则、编译检查脚本、论文与代码仓库的边界约定 |
 | [`launch-research-paper`](skills/launch-research-paper/SKILL.md) | 论文发布与推广：冻结结果、核对图表正文、arXiv 打包、开源代码/数据/镜像、项目主页、对外宣传 | 发布清单、一致性核对、干净源码包、私有到公开的上线流程与宣传文案 |
 
 <p align="center">
@@ -137,6 +138,8 @@ git pull --ff-only
 .
 ├── skills/
 │   ├── generate-html-report/
+│   ├── init-research-paper/
+│   ├── launch-research-paper/
 │   ├── scientific-figure-making/
 │   └── serve-web-over-ssh/
 ├── docs/images/                    # Noetica 品牌与工作流图片
