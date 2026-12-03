@@ -13,8 +13,8 @@ After each step, open every link from a logged-out browser and from another netw
 ## Announcement content
 
 Write one master summary from the paper, then adapt it per platform. Every number and claim must
-appear in the paper. Results added after the paper are attributed to the leaderboard ("on the
-leaderboard, …"); tell the author where those numbers differ from the paper.
+appear in the paper. Results added after the paper are attributed to where they were published
+("on the leaderboard, …"); tell the author where those numbers differ from the paper.
 
 - X/Twitter: a main post with the hook and media, details and links in replies (see platform
   constraints below).
@@ -34,7 +34,7 @@ leaderboard, …"); tell the author where those numbers differ from the paper.
   naturally.
 - Keep the core message to three beats the reader can repeat: the problem, how it is tested, the
   headline result. Every platform version carries the same three beats.
-- Long-form posts put the setting (benchmark size, environments, metric) next to key numbers.
+- Long-form posts put the setting (data size, environments, metric) next to key numbers.
   Short posts keep every number faithful but describe the setting in plain words; do not pack
   task counts, source counts, and sub-metrics into the opening.
 - Compare method families only with numbers the paper supports, without judgmental words

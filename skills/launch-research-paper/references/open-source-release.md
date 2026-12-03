@@ -1,40 +1,40 @@
-# Stage 4 — Release code, data, and containers (private first)
+# Stage 4 — Release code, models, data, and containers (private first)
 
-Testing the release (equivalence, smoke tests, backends) is in `release-verification.md`.
+The type file says which artifacts this kind of work releases. Testing them is in
+`release-verification.md`.
 
 ## Decide what goes where
 
 | Artifact | Home | Notes |
 |---|---|---|
-| Benchmark runner, evaluator, checkers, adapters, analysis tools, docs, leaderboard | GitHub repository | Code only; no data, no outputs |
-| Task inputs, annotations, splits, dataset card | Hugging Face dataset(s) | Split repositories by access level |
+| Code: training, inference, evaluation, analysis tools, docs | GitHub repository | Code only; no data, no outputs |
+| Model weights and model card | Hugging Face model repository | One repository per released model |
+| Data, annotations, splits, dataset card | Hugging Face dataset(s) | Split repositories by access level |
 | Runtime images | GitHub Container Registry or Docker Hub | Only software you may redistribute |
 | Project page | Static site (GitHub Pages or custom domain) | See `project-page.md` |
 
-Usually do not release: model or agent outputs unless the author wants them, internal results
+Usually do not release: raw model outputs unless the author wants them, internal results
 branches, experiment scripts, configurations the paper does not describe, and logs.
 
-## The repository must not contradict the paper
+## The release must not contradict the paper
 
-- Default configurations equal the paper's main setting (harness versions, effort, budgets,
-  context limits). Defaults must never drift from the paper.
-- Extra tool options the author approves (a short test budget, an optional scoring backend) may
-  ship if they are opt-in, mark their outputs as non-default, write to separate result
-  directories, and state what they may and may not be compared with. They never replace the
-  paper baseline.
-- Numbers on the leaderboard, metric definitions and weights, task counts, splits, source counts,
-  and method lists match the paper. Produce a list of every item that was changed to match.
+- Default configurations equal the paper's main setting (hyperparameters, versions, budgets,
+  limits). Defaults must never drift from the paper.
+- Extra tool options the author approves (a short test budget, an optional backend) may ship if
+  they are opt-in, mark their outputs as non-default, write to separate result directories, and
+  state what they may and may not be compared with. They never replace the paper baseline.
+- Reported numbers, metric definitions and weights, item counts, splits, source counts, and
+  method lists match the paper. Produce a list of every item that was changed to match.
 - If a paper-specified setting does not work technically, report it privately to the author;
   do not document the discrepancy in the public repository without approval.
 
 ## Remove internal identity from the public copy
 
-- Hide internal version strings (scorer revisions, annotation revisions) behind neutral names
-  such as "evaluator v1.0". Rename consistently in code and data; changing only one side breaks
-  format checks.
+- Hide internal version strings (code revisions, annotation revisions) behind neutral names such
+  as "v1.0". Rename consistently in code and data; changing only one side breaks format checks.
 - If integrity hashes or provenance fingerprints are not wanted in public, remove those fields and
-  their checks in the public copy only; keep real scoring computation, thresholds, and necessary
-  format checks. Keep the internal frozen package unchanged.
+  their checks in the public copy only; keep real computation, thresholds, and necessary format
+  checks. Keep the internal frozen package unchanged.
 - After every such change, run the equivalence test in `release-verification.md`.
 - Audit that numeric constants in the code did not change (an AST pass over all source files is
   cheap).
@@ -43,7 +43,7 @@ branches, experiment scripts, configurations the paper does not describe, and lo
 
 ## Data licenses and distribution routes
 
-- Determine the license of each file from its source dataset, not per task: a task's photo and
+- Determine the license of each file from its source dataset, not per item: one item's image and
   its annotations can come from different datasets with different terms.
 - Classify files before choosing a route: raw upstream material, pixels or geometry computed from
   it, and annotations that stand on their own. Check whether annotations or parameters embed
@@ -55,36 +55,35 @@ branches, experiment scripts, configurations the paper does not describe, and lo
     parameters, let users download the raw data from the official source, and generate the
     derived files locally with a public command. Use gated access only if the upstream terms
     actually permit redistribution to approved users.
-- Hugging Face gating applies to a whole dataset repository; if you gate, split public and gated
-  content into separate repositories, use manual approval with a checkbox for the upstream terms,
-  and state in the split files which tasks live where.
-- Shared files that mix tasks from several sources must be filtered per tier; strip internal
-  provenance (paths, authors' notes) while keeping every field the scorer reads.
+- Hugging Face gating applies to a whole repository; if you gate, split public and gated content
+  into separate repositories, use manual approval with a checkbox for the upstream terms, and
+  state in the split files which items live where.
+- Shared files that mix items from several sources must be filtered per tier; strip internal
+  provenance (paths, authors' notes) while keeping every field the code reads.
 
 ## Trim the public repository
 
 - List every file under `docs/` and every top-level script, and ask for each one whether an
-  external user needs it to run, extend, or cite the benchmark. Delete development notes,
-  internal design discussions, demo or gallery scripts, and scoring variants nobody needs. Do this
-  before launch; every later deletion costs another history rewrite.
+  external user needs it to run, extend, or cite the work. Delete development notes, internal
+  design discussions, demo or gallery scripts, and variants nobody needs. Do this before launch;
+  every later deletion costs another history rewrite.
 - Trace calls before deleting old code. Follow each public command through registries,
   inheritance, workers loaded by file name, configs, and packaged resources; a module with no
   importer in the static graph may be a subprocess entry point, and a current class may inherit
-  from an old one. After trimming, import every kept module and run the public preparation and
-  scoring commands.
+  from an old one. After trimming, import every kept module and run every public command once.
 - Keep docs short and factual: one place per fact, no defensive explanations, no notes about how
-  a value was chosen. Model-specific settings belong in one configuration table, not in extra
+  a value was chosen. Per-variant settings belong in one configuration table, not in extra
   paragraphs.
-- Check how the README and dataset card render on their own platforms: link rows on one line,
-  heading levels, readable leaderboard tables. The first screen shows the main ranking and one
-  link to details; per-setting results and analysis go to the interactive page; the quick start
-  keeps commands that run as written.
+- Check how the README and dataset or model card render on their own platforms: link rows on one
+  line, heading levels, readable tables. The first screen shows the main result and one link to
+  details; per-setting results and analysis go to the project page; the quick start keeps
+  commands that run as written.
 - Scan free-text fields in data, not only code: notes, descriptions, and comments inside JSON
   often carry internal version labels, tool names, or draft history. List the JSON field paths
   you are allowed to change, then assert the key sets, structure, and every other value are
-  unchanged. "Non-string values unchanged" is not enough: keys, task ids, enums, and relative
-  file paths are strings that loaders read. Migrate functional fields separately and test their
-  readers and writers. Update manifests (sizes, checksums) and rescore a few tasks.
+  unchanged. "Non-string values unchanged" is not enough: keys, ids, enums, and relative file
+  paths are strings that loaders read. Migrate functional fields separately and test their
+  readers and writers. Update manifests (sizes, checksums) and rerun a few items.
 - When a delegate is interrupted, inspect its uncommitted changes before continuing; for code,
   an AST comparison shows whether edits touched only comments and docstrings.
 
@@ -95,7 +94,7 @@ branches, experiment scripts, configurations the paper does not describe, and lo
   package versions) and let users build it. Prefer reproducing the exact experimental
   environment over switching to a different official base image.
 - Tag images with the public version names, not internal ones. Push privately first.
-- Use one tag convention for every variant (`<version>-<harness>`), and build every variant with
+- Use one tag convention for every variant (`<version>-<variant>`), and build every variant with
   the same build script. Image labels and metadata are public too; give them neutral names.
 - Name helper images shared by several runtimes (network proxies, sidecars) as independent
   components, not under one runtime's namespace. After moving them, confirm from real launch
@@ -119,21 +118,21 @@ branches, experiment scripts, configurations the paper does not describe, and lo
 - After every upload, list the remote files and compare them with the local tree (count and
   names). Library APIs change between versions (for example, a bulk-upload helper may not exist
   in the installed version), so check the method exists before a long run.
-- Renaming a repository keeps its visibility, but every reference to the old id in code, dataset
-  cards, and docs must be updated in the same release. After a rename, check the actual push URL
-  of every development clone before pushing, and check the target branch's commit after.
+- Renaming a repository keeps its visibility, but every reference to the old id in code, cards,
+  and docs must be updated in the same release. After a rename, check the actual push URL of
+  every development clone before pushing, and check the target branch's commit after.
 
 ## Public history
 
-- Publish code, page, and dataset each as a single clean commit with a neutral author identity
-  (for example a team name with a no-reply address). Keep the full development history in a
-  separate private archive repository.
+- Publish code, page, models, and data each as a single clean commit with a neutral author
+  identity (for example a team name with a no-reply address). Keep the full development history
+  in a separate private archive repository.
 - Build the clean commit from the final private tree with `git commit-tree <tree>` and prove
   `git diff --stat <private> <clean>` is empty; a file list can match while contents, executable
   bits, or symlinks differ. `commit-tree` also avoids picking up untracked files in a shared
   worktree. Confirm the published branch has only the expected root commit.
-- Small fixes after launch go in as normal commits with neutral messages ("Update leaderboard:
-  …"), never describing the process. When the author asks to clean history, squash again the same
+- Small fixes after launch go in as normal commits with neutral messages ("Update results: …"),
+  never describing the process. When the author asks to clean history, squash again the same
   way, keep a dated local archive branch (not pushed), and for Hugging Face use the hub's history
   squash API. Compare the file list before and after.
 - After rewriting history, tell every collaborator who shares the repository or worktree to
@@ -152,9 +151,9 @@ branches, experiment scripts, configurations the paper does not describe, and lo
 
 ## Gate checklist
 
-- [ ] Repository, datasets, and images exist privately and match the paper.
-- [ ] Equivalence report and smoke matrix from `release-verification.md` complete.
-- [ ] Per-asset license table and dataset cards written; every file class has a distribution
-      route the upstream terms allow.
+- [ ] Repositories, models, datasets, and images exist privately and match the paper.
+- [ ] Tests from `release-verification.md` and the type file complete.
+- [ ] Per-asset license table and cards written; every file class has a distribution route the
+      upstream terms allow.
 - [ ] Scans clean: no internal paths, hosts, tokens, internal version strings, or restricted data,
       including history.

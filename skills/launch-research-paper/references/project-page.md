@@ -14,8 +14,8 @@
 2. Buttons: Paper, arXiv, Code, Dataset, BibTeX. Keep placeholders out of the public version.
 3. Teaser figure and a one-paragraph summary (the abstract or a shortened, faithful version).
 4. Method or benchmark overview with the paper's figures.
-5. Results: an interactive or tabbed leaderboard whose numbers are copied from the paper tables,
-   plus the key ablations.
+5. Results: interactive or tabbed views whose numbers are copied from the paper tables, plus
+   the key ablations.
 6. Qualitative examples.
 7. No findings or conclusions section by default; add one only when the author asks, using the
    paper's sentences.
@@ -23,30 +23,21 @@
    them.
 9. BibTeX with the final arXiv id.
 
-## Leaderboard
+## Results views
 
-- One data file drives every view (interactive scene, charts, main table, model cards). Adding a
-  model is "fill in the scores":
-  - an entry is ranked only when all settings have scores;
-  - incomplete entries are hidden or shown as a "Coming soon" row inside the ranking, not as a
-    separate banner, and only while their runs are actually in progress;
-  - multi-setting means come precomputed from unrounded per-setting means; if absent, the page
-    averages rounded values and says the last digit may differ by 0.01;
-  - layout (scene length, label size, animation time) adapts to the number of entries while
-    keeping today's appearance unchanged.
-- Test with two or three more entries than today by intercepting the data file in the browser
-  and injecting fake scores; the file on disk stays untouched.
 - Bars and progress meters use the metric's real range (for example 0–100) as full scale on every
-  view, never "best score rounded up".
-- Methodology statements on the page (for example rerun rules) quote the paper. If the paper says
-  something different or nothing, change the paper first.
+  view, never "best value rounded up".
+- Methodology statements on the page quote the paper. If the paper says something different or
+  nothing, change the paper first.
 - Do not hard-code facts that will age, such as a no-JS fallback saying "numbers match Table 3".
-- Model metadata (organization, release date) comes from official sources: the provider's blog
-  or the creation date of the official model repository. Logos come from the icon the official
-  site actually serves or the official GitHub or Hugging Face organization avatar; never redraw
-  them or take them from third-party icon sites. Write names exactly as the provider does.
-- Put scoring explanations behind a "How we score" button or panel rather than a note under the
+- Metadata about third-party models or methods (organization, release date) comes from official
+  sources; logos come from the icon the official site actually serves or the official GitHub or
+  Hugging Face organization avatar. Never redraw them or take them from third-party icon sites.
+  Write names exactly as their owners do.
+- Put metric explanations behind a "How we score" button or panel rather than a note under the
   table.
+- Type files add views for their kind of work (for example the leaderboard in
+  `types/benchmark.md`).
 
 ## Build rules
 
