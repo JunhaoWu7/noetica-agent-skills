@@ -13,14 +13,15 @@ be several kinds at once (a dataset with a benchmark on it); then read every mat
 | Kind | Main contribution | Read |
 |---|---|---|
 | Benchmark | Tasks, an evaluator, and results of many systems; usually a leaderboard | `references/types/benchmark.md` |
-| Method or model | A new method, architecture, or trained model compared with baselines | `references/types/method.md` |
-| Dataset | New data with collection, annotation, and documentation | `references/types/dataset.md` |
-| System or tool | Software others install and use (library, framework, platform) | `references/types/system.md` |
-| Theory or analysis | Proofs, analyses, or studies with little or no released software | `references/types/theory.md` |
+| Method or model | A new method, architecture, or trained model compared with baselines | no type file yet |
+| Dataset | New data with collection, annotation, and documentation | no type file yet |
+| System or tool | Software others install and use (library, framework, platform) | no type file yet |
+| Theory or analysis | Proofs, analyses, or studies with little or no released software | no type file yet |
 
-The type file says which stages apply, which artifacts to release, and what is specific to that
+A type file says which stages apply, which artifacts to release, and what is specific to that
 kind of work. Then follow the common stages below; type rules add to them and win where they are
-more specific.
+more specific. Kinds without a type file follow the common stages only. Type files hold only
+lessons from real launches; add one when a launch of that kind produces them.
 
 ## Step 2 — Common stages
 
