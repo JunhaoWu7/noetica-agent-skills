@@ -1,13 +1,8 @@
 # Source and Attribution
 
-This Skill was imported from a locally installed Codex skill copy.
+- Upstream project: [obra/superpowers](https://github.com/obra/superpowers), directory
+  `skills/systematic-debugging/`
+- License: MIT, Copyright (c) 2025 Jesse Vincent. The full text is in `LICENSE` at the Skill root.
+- Imported revision: not recorded, so this copy may differ from the current upstream.
 
-Inside `SKILL.md` it refers to `superpowers:test-driven-development` and
-`superpowers:verification-before-completion`, which points to the "superpowers" skill collection as
-its origin. The imported copy contains no license file, upstream URL or revision, so the exact
-upstream repository and revision are unverified.
-
-Imported scope: the full Skill. Local changes: this file only.
-
-Before this repository is used to redistribute the Skill, confirm the upstream license and include
-its copyright notice here.
+Imported scope: the full Skill. Local changes: this file and `LICENSE` only.

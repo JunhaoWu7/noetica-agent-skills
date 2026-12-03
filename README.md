@@ -190,8 +190,8 @@ git diff --check
 
 `scientific-figure-making` 的方法规范经作者许可，从 [`figures4papers`](https://github.com/ChenLiu-1996/figures4papers) 的提交 `6790a93` 集成。本仓库保留了来源与修改范围说明，没有复制其 `figure_*` 案例脚本、图片或生成结果，也不会在安装时下载案例库。详情见 [`source.md`](skills/scientific-figure-making/references/source.md)。
 
-`literature-review`（v1.11）和 `scientific-writing`（v2.3）来自本地安装的 Codex Skill 副本，`SKILL.md` 标注作者为 K-Dense Inc.、许可证为 MIT。导入时未附带上游地址、提交号和许可证全文，因此上游仓库与具体版本尚未核实。详情见各自的 `references/source.md`。
+`literature-review`（v1.11）和 `scientific-writing`（v2.3）来自 [`K-Dense-AI/scientific-agent-skills`](https://github.com/K-Dense-AI/scientific-agent-skills)（原名 `claude-scientific-skills`）的 `skills/` 目录，MIT 许可，Copyright (c) 2025 K-Dense Inc.。许可证全文随各 Skill 的 `LICENSE` 一同分发。导入时未记录具体提交号，副本可能与上游当前版本不同。详情见各自的 `references/source.md`。
 
-`systematic-debugging` 和 `verification-before-completion` 来自本地 Codex Skill 副本。前者在文中引用 `superpowers:` 系列 Skill，推测源自 superpowers 集合，但导入副本不含许可证、上游地址或版本信息，尚未核实。详情见各自的 `references/source.md`。
+`systematic-debugging` 和 `verification-before-completion` 来自 [`obra/superpowers`](https://github.com/obra/superpowers) 的 `skills/` 目录，MIT 许可，Copyright (c) 2025 Jesse Vincent。许可证全文随各 Skill 的 `LICENSE` 一同分发。导入时未记录具体提交号。详情见各自的 `references/source.md`。
 
-上述四个 Skill 在公开发布前，需要补齐上游许可证与版权声明。
+如需与上游同步，先核对上游当前版本与本仓库副本的差异，再更新 `SKILL.md` 和 `references/source.md` 中的版本号。

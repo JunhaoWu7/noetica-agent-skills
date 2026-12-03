@@ -1,16 +1,9 @@
 # Source and Attribution
 
-This Skill was imported from a locally installed Codex skill copy, not from a recorded upstream
-revision.
+- Upstream project: [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills)
+  (previously named `K-Dense-AI/claude-scientific-skills`), directory `skills/literature-review/`
+- License: MIT, Copyright (c) 2025 K-Dense Inc. The full text is in `LICENSE` at the Skill root.
+- Imported version: `1.11` (from the `SKILL.md` metadata, last reviewed 2026-09-30). The exact
+  upstream commit is not recorded, so this copy may differ from the current upstream.
 
-- Author metadata in `SKILL.md`: `skill-author: K-Dense Inc.`
-- Version: `1.11` (last reviewed `2026-09-30`)
-- License: declared as `MIT license` in the `SKILL.md` frontmatter
-- Upstream URL, commit and license text: not included in the imported copy and not recoverable from
-  the files, so the exact upstream repository and revision are unverified.
-
-Imported scope: the full Skill (`SKILL.md`, `references/`, `scripts/`, `assets/`). Local changes:
-this file only.
-
-Before this repository is used to redistribute the Skill, confirm the upstream MIT license text and
-copyright notice and add them here.
+Imported scope: the full Skill. Local changes: this file and `LICENSE` only.
