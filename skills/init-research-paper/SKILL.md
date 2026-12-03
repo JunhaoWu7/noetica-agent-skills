@@ -30,7 +30,8 @@ Each stage ends with a gate; do not start the next stage until the gate passes.
   Anything created elsewhere (local temp dirs, scp staging, Docker) is deleted before finishing;
   delete only what you created.
 - Outward actions need the author's approval: creating a GitHub repository, changing visibility,
-  inviting collaborators.
+  inviting collaborators. Confirming the code repository name in Stage 0 approves creating that
+  private repository; anything public needs a separate approval.
 - Explain every change to the author briefly, in the author's language.
 
 ## Stage 0 — Author creates the Overleaf project
@@ -77,10 +78,12 @@ author to set Main document to `main.tex` and recompile on the website. Gate: `g
 
 ## Stage 6 — Code repository
 
-Read `references/code-repo.md`. Link an existing repository or, with approval, create a private
-one; add its AGENTS.md from `assets/code-repo/AGENTS.md`. Gate: the paper's AGENTS.md names the
-code repository and the figure pipeline; the code repository names the paper clone; neither holds
-the other's files.
+Read `references/code-repo.md`. Name it after the idea: the paper clone name without the venue
+prefix (`ICML27-AI4VLA` → `AI4VLA`). If it does not exist yet, create the private GitHub repository
+first, then clone it into `~/code/<Idea>`; if it exists, link it instead of recreating. Add its
+AGENTS.md from `assets/code-repo/AGENTS.md`. Gate: `~/code/<Idea>` tracks `origin/main` of a
+private repository; the paper's AGENTS.md names the code repository and the figure pipeline; the
+code repository names the paper clone; neither holds the other's files.
 
 ## Stage 7 — Clean up and hand off
 
