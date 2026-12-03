@@ -2,8 +2,8 @@
 
 ## Architecture
 
-- `skills/<name>/`: first-party Skills maintained in this repository.
-- `install.sh`: discovers first-party adapters under `skills/`; no argument installs Codex by default, while explicit modes support Claude Code or both.
+- `skills/<name>/`: one directory per Skill. Most are written and maintained here; third-party Skills are vendored unchanged from their upstream (see "Third-party Skills").
+- `install.sh`: discovers every Skill under `skills/`; no argument installs Codex by default, while explicit modes support Claude Code or both.
 - `scripts/validate-skills.py`: validates names, frontmatter, folder matching, and duplicate names.
 - `tests/`: repository-level installer and integration tests.
 - `docs/images/`: lightweight repository branding and workflow visuals used by the root README.
@@ -17,6 +17,13 @@
 5. Run `make test` and the official Skill validator before committing.
 
 Copy third-party Skill material only when its license or explicit author permission permits redistribution. Record the source URL, exact revision, permission basis, imported scope, and local changes in a direct `references/` file; preserve attribution and avoid unrelated examples or assets.
+
+## Third-party Skills
+
+- Vendor them unchanged from a pinned upstream revision. Add only the upstream license file (`LICENSE` or `LICENSE.txt`) and `references/source.md` (upstream URL, directory, revision, license, imported scope, local changes).
+- Do not edit vendored content in place. If a change is needed, check that the license allows it and record the change in `source.md`.
+- To update one, diff the upstream revision against the local copy (ignore `source.md`), copy the upstream files, delete files that upstream removed, then update the revision in `source.md` and in the README "来源与许可" table.
+- Keep the README "来源" column and "来源与许可" table in sync with `source.md`.
 
 ## Compatibility and Safety
 
