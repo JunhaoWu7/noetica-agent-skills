@@ -13,7 +13,7 @@
   <a href="https://github.com/JunhaoWu7/noetica-agent-skills/actions/workflows/validate.yml"><img src="https://github.com/JunhaoWu7/noetica-agent-skills/actions/workflows/validate.yml/badge.svg" alt="Skill validation"></a>
   <img src="https://img.shields.io/badge/Codex-default-102A43" alt="Codex default">
   <img src="https://img.shields.io/badge/Claude_Code-supported-5E4B3C" alt="Claude Code supported">
-  <img src="https://img.shields.io/badge/Skills-10-2B8A7E" alt="10 agent skills">
+  <img src="https://img.shields.io/badge/Skills-11-2B8A7E" alt="11 agent skills">
 </p>
 
 ## Noetica 是什么
@@ -57,6 +57,7 @@ cd noetica-agent-skills
 | [`scientific-writing`](skills/scientific-writing/SKILL.md) | 写、改、审论文正文、声明、图表与投稿材料 | 证据出处可追溯的稿件、一致性与引用检查、作者与保密声明 |
 | [`systematic-debugging`](skills/systematic-debugging/SKILL.md) | 遇到 bug、测试失败、异常行为，在提出修复前 | 四阶段根因排查流程，先定位根因再改 |
 | [`verification-before-completion`](skills/verification-before-completion/SKILL.md) | 准备声称"完成/修复/通过"或提交 PR 之前 | 必须先跑验证命令并核对输出，才能下结论 |
+| [`anti-defensive-writing`](skills/anti-defensive-writing/SKILL.md) | 写或改论文、摘要、引言、结论、技术方案与 SOP，想让文字更直接、少免责与对冲 | 删去不提供信息的免责声明和层层保留，保留真正影响结论的限定，不夸大、不补造证据 |
 
 <p align="center">
   <img src="docs/images/noetica-workflow.svg" alt="Noetica turns a plain-language request into figures and HTML reports" width="100%">
@@ -142,6 +143,7 @@ git pull --ff-only
 ```text
 .
 ├── skills/
+│   ├── anti-defensive-writing/
 │   ├── generate-html-report/
 │   ├── launch-research-paper/
 │   ├── literature-review/
