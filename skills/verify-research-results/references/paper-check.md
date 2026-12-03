@@ -48,9 +48,9 @@ Find the paragraph's job before rewriting it.
 
 - Recompute every cell from per-item data, including bold (best) and underlined (second best)
   within each block.
-- Check each column's stage before recomputing: one table can mix columns computed on the original
-  submissions with columns computed on clean reproductions, as its caption says. Applying one
-  filter to the whole table breaks the reproduction of unchanged rows.
+- Check each column's stage before recomputing. A table can legitimately mix columns computed at
+  different stages (for example original runs in one column, re-runs in another), as its caption
+  says; applying one filter to the whole table breaks the reproduction of unchanged rows.
 - Verify figures by reproducing old values for the entries whose data did not change first; this
   pins the definition. Then compare the new values.
 - Check prose sentence by sentence. Common errors:

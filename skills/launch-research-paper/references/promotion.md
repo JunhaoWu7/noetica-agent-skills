@@ -14,7 +14,8 @@ After each step, open every link from a logged-out browser and from another netw
 
 Write one master summary from the paper, then adapt it per platform. Every number and claim must
 appear in the paper. Results added after the paper are attributed to where they were published
-("on the leaderboard, …"); tell the author where those numbers differ from the paper.
+(for example "on the leaderboard" or "in the model card"); tell the author where those numbers
+differ from the paper.
 
 - X/Twitter: a main post with the hook and media, details and links in replies (see platform
   constraints below).
@@ -28,9 +29,9 @@ appear in the paper. Results added after the paper are attributed to where they 
 
 ## Writing the copy
 
-- Open by saying plainly what the work is and what question it answers ("given one photo, can AI
-  build something a robot can actually use?"); metaphors and slogans come after the reader knows
-  what was built. Use a metaphor tied to the project name at most once, and only where it reads
+- Open by saying plainly what the work is and what question it answers, in one sentence a reader
+  outside the field would understand; metaphors and slogans come after the reader knows what was
+  built. Use a metaphor tied to the project name at most once, and only where it reads
   naturally.
 - Keep the core message to three beats the reader can repeat: the problem, how it is tested, the
   headline result. Every platform version carries the same three beats.

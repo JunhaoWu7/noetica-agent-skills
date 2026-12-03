@@ -32,8 +32,8 @@ matches, and keep one-off practices there rather than in the general rules.
 - Ask why a run is excluded, never whether a number is nice. Reruns are for failed runs.
 - Verify independently. Whoever edits a number is not the only one who checks it. Recompute from
   per-item data with exact arithmetic and compare cell by cell, including bold and underline.
-- Report gaps as they are. What the evaluated system did badly is a result; what the harness lost
-  is a gap. Keep "complete", "checked", and "approved" apart, and never call a table finished
+- Report gaps as they are. A bad outcome of the evaluated method is a result; something lost on the
+  measurement side (a crashed job, a missing log, a timeout in the evaluator) is a gap. Keep "complete", "checked", and "approved" apart, and never call a table finished
   while a known gap is open.
 - Prose follows numbers. A number change is not done until every sentence that depends on it has
   been rewritten, shown to the author, and approved.

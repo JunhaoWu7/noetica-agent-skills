@@ -33,9 +33,11 @@ environment that already has everything proves nothing.
 **Every public surface agrees.** The page, README, dataset or model card, and any ranking images
 carry the same numbers as the paper, to the same precision, with the same names and settings.
 
-**Differences are measured, not assumed.** Repeatability on one backend, output differences across
-backends, and differences in final numbers are three separate measurements. Save the artifacts
-before changing any tolerance, quantify the difference, and recompute from the saved files.
+**Differences are measured, not assumed.** Where results can vary with hardware or environment
+(for example rendering backends, GPU nondeterminism), measure three things separately:
+repeatability in one environment, output differences across environments, and differences in final
+numbers. Save the outputs before changing any tolerance, quantify the difference, and recompute
+from the saved files.
 
 ## What to do with a surprise
 

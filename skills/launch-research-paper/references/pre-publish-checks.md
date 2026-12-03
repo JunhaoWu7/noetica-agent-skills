@@ -19,14 +19,15 @@ verification; do not adjust a number here.
 
 ## Launch-side checks
 
-- Every public URL (paper abstract and HTML, page, leaderboard, code, dataset, dataset API, model
-  card) returns 200.
+- Every public URL (paper abstract and HTML, page, code, dataset or model card, and any API the
+  docs mention) returns 200.
 - Every relative asset and external link on each page returns 200.
 - Grep the page, README, and cards for venue names, internal code names, internal paths, hostnames,
   and draft markers.
-- Compare each reported number across the page data, README, cards, and the ranking images.
-  Download the images through GitHub raw and Hugging Face resolve URLs and compare them byte for
-  byte with the delivered files; a matching file name does not prove the same image.
+- Compare each reported number across the page data, README, cards, and any image that shows
+  results. Download the images from each host (for example GitHub raw and the model- or dataset-hub
+  resolve URL) and compare them byte for byte with the delivered files; a matching file name does
+  not prove the same image.
 - Request an anonymous pull token from the registry and list the tags; every tag the docs mention
   exists, and any tag missing is one the docs say to build locally.
 - Check the arXiv metadata on the abstract page (title, comments field), and open the HTML version
