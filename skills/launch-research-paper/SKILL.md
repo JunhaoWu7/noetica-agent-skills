@@ -1,6 +1,6 @@
 ---
 name: launch-research-paper
-description: Plan and execute the launch of one's own research paper end to end, from freezing results to publicity. Use when preparing a paper for arXiv or camera-ready, checking that every number in tables, figures, and prose matches one frozen results source, cleaning LaTeX sources for public release, releasing code on GitHub, datasets on Hugging Face, and containers on a registry, building a project page, writing announcement posts (X/Twitter, Xiaohongshu, WeChat, Zhihu), or adding new results after the paper is out. Also use when deciding how to handle reruns, missing results, licenses of redistributed data, or credentials during a release.
+description: Plan and execute the launch of one's own research paper end to end, from freezing results to publicity. Use when preparing a paper for arXiv or camera-ready, checking that every number in tables, figures, and prose matches one frozen results source, cleaning LaTeX sources for public release, releasing code on GitHub, datasets on Hugging Face, and containers on a registry, building a project page, or writing announcement posts (X/Twitter, Xiaohongshu, WeChat, Zhihu) for a paper. Also use when deciding how to handle reruns, missing results, licenses of redistributed data, or credentials during a release.
 ---
 
 # Launch a Research Paper
@@ -12,7 +12,7 @@ coordinated step that the author approves.
 ```text
 1 Freeze results → 2 Make the paper consistent → 3 Package for arXiv
                  → 4 Release code / data / containers / project page (private first)
-                 → 5 Go public and announce → after launch: audit, add results
+                 → 5 Go public and announce
 ```
 
 ## Operating rules
@@ -58,8 +58,8 @@ point to real destinations, and the HTML rendering has been checked.
 ## Stage 4 — Release artifacts privately
 
 Read `references/open-source-release.md` for code, datasets, and containers, and
-`references/project-page.md` for the website; test with `references/release-verification.md`. Gate: private repositories and datasets match the
-paper exactly (configs, numbers, definitions); an equivalence test shows the public evaluator and
+`references/project-page.md` for the website; test with `references/release-verification.md`.
+Gate: private repositories and datasets match the paper exactly (configs, numbers, definitions); an equivalence test shows the public evaluator and
 public data reproduce the original scores; a staged smoke test covers the public commands; every
 file class has a distribution route the upstream terms allow; no internal paths, hosts,
 credentials, hidden version strings, or unreleasable data remain anywhere, including git history.
@@ -69,12 +69,6 @@ credentials, hidden version strings, or unreleasable data remain anywhere, inclu
 Read `references/promotion.md`. Flip visibility in a fixed order (data → code → images → page →
 arXiv links → posts), verify every link from a logged-out browser, then publish announcements
 whose claims are copied from the paper or, for later results, from the leaderboard.
-
-## After launch
-
-Read `references/post-launch.md`. Run the launch-day audit (links, assets, scores across
-platforms, anonymous image pulls), and use its checklist when adding models or options after the
-paper.
 
 ## Delegating
 
