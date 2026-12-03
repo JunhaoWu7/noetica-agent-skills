@@ -30,8 +30,9 @@ versions, removed fields, trimmed code, rewritten data text):
 install from the public source, and run the quick start and one headline result. A development
 environment that already has everything proves nothing.
 
-**Every public surface agrees.** The page, README, dataset or model card, and any ranking images
-carry the same numbers as the paper, to the same precision, with the same names and settings.
+**Every public surface agrees.** The page, README, and any dataset or model card carry the same
+numbers as the paper, to the same precision, with the same names and settings; so does any image
+that shows results.
 
 **Differences are measured, not assumed.** Where results can vary with hardware or environment
 (for example rendering backends, GPU nondeterminism), measure three things separately:
