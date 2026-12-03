@@ -11,6 +11,10 @@ frozen snapshot, a paper consistent with it, and a handoff package go out.
 Scope: this skill decides which run counts and whether a number is correct. It does not run
 experiments, build release artifacts, or write announcements.
 
+Some practices belong to one kind of work. `references/types/<kind>.md` holds them (currently
+`types/benchmark.md` for benchmarks that evaluate many systems); read it when the project
+matches, and keep one-off practices there rather than in the general rules.
+
 ```text
 1 Ingest and prune → 2 Settle the rules → 3 Freeze the snapshot
                    → 4 Check the paper, rewrite when numbers move → 5 Hand off

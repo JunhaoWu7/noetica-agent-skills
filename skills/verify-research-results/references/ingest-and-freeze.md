@@ -43,15 +43,20 @@ deviation (different host, rebuilt image, different library version).
 
 ## Which run counts
 
-- Failed infrastructure runs (crash, lost job, preemption that did not resume, service outage) are
-  rerun or resumed; the new result is used whatever it is.
-- Bad outcomes of the evaluated system are results. They stay, counted under the rule.
-- Detect degraded service by behaviour, not by score: unusually short outputs, short wall time,
-  few tool calls, concentrated in a time window shared across items. Quarantine the window and
-  rerun everything that started inside it.
-- With several clean runs for one item, apply the predeclared rule (first clean run, or the run
-  whose environment matches the original). If the author decides otherwise, record the choice and
-  the unused runs in the README.
+- Two kinds of bad run. A run that failed for reasons outside the experiment (crashed process,
+  lost job, preempted node, dead service, exceeded quota) may be repeated; the repeat is used
+  whatever it shows. A run that produced a bad outcome is data: it stays, counted under the rule.
+- Declare the policy for repeats before results arrive, and apply it equally to every system and
+  setting: average over N repeats with a fixed spread, one fixed checkpoint, best on validation,
+  first valid run, and so on. Changing the policy after seeing results is a decision to record, not
+  a rerun.
+- Repeats are comparable only if the environment matches: code commit, config, versions, hardware
+  class, limits. Record unavoidable differences, and never blend an old and a new run in a way the
+  reader cannot see.
+- Keep every run, including the ones not used, and record which were used and why. Someone reading
+  the snapshot later must be able to reconstruct the choice.
+- Practices that belong to one kind of work (for example how to spot a degraded external service)
+  go in `types/<kind>.md`, not here.
 
 ## Freeze
 
