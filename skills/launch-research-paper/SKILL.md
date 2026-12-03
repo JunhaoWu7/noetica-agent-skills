@@ -1,110 +1,79 @@
 ---
 name: launch-research-paper
-description: Plan and execute the launch of one's own research paper end to end, from freezing results to publicity, adapted to the kind of work. Use when preparing a paper for arXiv or camera-ready, checking that every number in tables, figures, and prose matches one frozen results source, cleaning LaTeX sources for public release, releasing code, models, datasets, or containers, building a project page, or writing announcement posts (X/Twitter, Xiaohongshu, WeChat, Zhihu) for a paper. Also use when deciding how to handle reruns, missing results, licenses of redistributed data, or credentials during a release.
+description: Take a verified research paper and its artifacts public — package it for arXiv, build the public repository, dataset, model, container, and project page, check everything before flipping visibility, and write the announcements. Use when preparing an arXiv upload or a camera-ready, cleaning and publishing a public copy of a code repository or dataset, building a project page or leaderboard page, or writing launch posts (X/Twitter, Xiaohongshu, WeChat, Zhihu).
 ---
 
 # Launch a Research Paper
 
-## Step 1 — Identify the kind of work
+This skill takes work that is already verified and makes it public. Input is a handoff package
+from `verify-research-results`: a frozen result snapshot whose numbers the paper matches. Numbers
+are not recomputed here; if something disagrees, it goes back.
 
-Decide from the paper's main contribution, and confirm with the author when unsure.
+Scope: public artifacts and how they are presented. Experiments, result tables, and paper prose
+belong to the verification skill.
 
-| Kind | Main contribution | Read |
-|---|---|---|
-| Benchmark | Tasks, an evaluator, and results of many systems; usually a leaderboard | `references/types/benchmark.md` |
-
-A type file says which stages apply, which artifacts to release, and what is specific to that
-kind of work; its rules add to the common stages and win where they are more specific. Other
-kinds follow the common stages only. Type files hold only lessons from real launches; add a row
-and a file when a launch of a new kind produces them.
-
-## Step 2 — Common stages
-
-Each stage ends with a gate; do not start the next stage's public step until the previous gate
-passes. Everything is built privately first and made public in one coordinated step that the
-author approves.
+Releases are one size here: the full set — paper, project page, code repository, data, and
+containers. If something cannot be released (a license forbids it, or there is nothing to
+release), say so and leave it out; do not substitute a half-built version of it.
 
 ```text
-1 Freeze results → 2 Make the paper consistent → 3 Package for arXiv
-                 → 4 Release artifacts and project page (private first)
-                 → 5 Go public and announce
+1 Package the paper for arXiv
+  → 2 Build the public artifacts (repository, data, images, page)
+  → 3 Check everything
+  → 4 Go public in order, then announce
 ```
-
-### Stage 1 — Freeze results
-
-Read `references/results-freeze.md`. Gate: a results snapshot where every table and figure value
-is complete under one written rule, a gap ledger lists every remaining gap, and the author has
-ruled on each one.
-
-### Stage 2 — Make the paper consistent
-
-Read `references/paper-consistency.md`. Gate: tables, figures, and prose all reproduce from the
-pinned snapshot; an independent check finds zero mismatches; every changed sentence has been
-shown to the author as original → new → reason; the paper compiles with no undefined references.
-
-### Stage 3 — Package for arXiv
-
-Read `references/arxiv-packaging.md`. Use `scripts/strip-tex-comments.py` to remove comments
-safely and `scripts/compare-pdf.sh` to prove the PDF did not change. Gate: the upload contains only
-the files needed to build the paper, no internal notes, no comments, no draft markers, links
-point to real destinations, and the HTML rendering has been checked.
-
-### Stage 4 — Release artifacts privately
-
-Read `references/open-source-release.md` for repositories, data, models, and containers,
-`references/release-verification.md` for testing them, and `references/project-page.md` for the
-website. Gate: private artifacts match the paper exactly (configs, numbers, definitions); the
-public artifacts reproduce the paper's results from a fresh environment; every file has a
-distribution route its license allows; no internal paths, hosts, credentials, hidden version
-strings, or unreleasable data remain anywhere, including git history.
-
-### Stage 5 — Go public and announce
-
-Read `references/promotion.md`. Flip visibility in a fixed order (data → code and models → images
-→ page → arXiv links → posts), verify every link from a logged-out browser, then publish
-announcements whose claims are copied from the paper.
 
 ## Operating rules
 
-- One source of truth. Every reported number must trace to one pinned results snapshot (a commit
-  of a results branch, a tagged table). Record the pin in the paper-update log, not in the paper.
-- Decide selection rules (seeds, checkpoints, runs) before seeing the results they affect. Rerun
-  only when the run itself failed (crash, lost job, infrastructure fault), never because a result
-  looked bad. If you deviate on the author's instruction, record which run was used and why.
-- Verify independently. Whoever edits numbers must not be the only one who checks them. Recompute
-  from raw per-item data with exact arithmetic and compare cell by cell, including bold/underline.
-- When freezing results, report only measurement-side gaps to the author (lost logs, evaluation
-  timeouts, missing fields). Bad outcomes of the evaluated system count under the rule; do not
-  escalate them or ask for selective reruns. Release testing is different: report every path
-  that was not exercised.
-- Never call a stage "complete" while it still has a known gap. Keep "the test ran", "the test
-  passed", and "the release is approved" apart.
+- Numbers are copied, never computed. Every reported number comes from the handoff snapshot and
+  matches the paper. A mismatch stops the launch and goes back to verification.
 - Nothing becomes public without the author's explicit approval: repository visibility, dataset
   and model visibility, image visibility, Pages, posts, and links.
-- Credentials never go into chat, commits, logs, configs, or command lines. Store them in runtime
+- Build privately first. Public steps happen in one coordinated sequence after the author approves.
+- Credentials never go into chat, commits, logs, configs, or command lines. Keep them in runtime
   files with mode 600, pass only the path to collaborators, and recommend rotating any token the
   author pasted into a conversation.
+- Venue policy decides what may be said while the work is under review. Never name a submission
+  venue in the paper, the page, a video, or a post unless the venue allows it.
+
+## Stage 1 — Package the paper for arXiv
+
+Read `references/arxiv-packaging.md`. Gate: the upload holds only the files the build needs, no
+internal notes, no comments, no placeholders; links point to real destinations; the PDF is
+unchanged apart from intended link edits; the HTML rendering has been checked.
+
+## Stage 2 — Build the public artifacts
+
+Read `references/open-source-release.md` for the repository, data, models, and containers, and
+`references/project-page.md` for the website. A type file says what this kind of work presents
+publicly (for example `references/types/benchmark.md`). Gate: everything exists privately, has a
+distribution route its license allows, and carries no internal paths, hosts, credentials, version
+strings, or unreleasable data, including in git history.
+
+## Stage 3 — Check everything
+
+Read `references/pre-publish-checks.md`. Run the standards handed over by the verification skill on
+the artifacts you built, then the launch-side checks. Gate: every check reported as passed, failed,
+or not covered, with evidence.
+
+## Stage 4 — Go public and announce
+
+Read `references/promotion.md`. Flip visibility in a fixed order (data → code and models → images →
+page → arXiv links → posts), verify every link from a logged-out browser, then publish
+announcements whose claims are copied from the paper.
 
 ## Delegating
 
-Large launches benefit from separate roles: a data owner who reruns and migrates results, a writer
-who edits prose, a release engineer for repositories and data, a page builder, and a verifier.
+Separate roles work well: a release engineer for repositories and data, a page builder, a writer
+for announcements, and a verifier who did not build the artifacts.
 
-- Give each a written brief with the pinned snapshot, the rules above, the exact scope, what not
+- Give each a written brief with the handoff package, the rules above, the exact scope, what not
   to touch, and what to report. Keep one person responsible for the final merge and push.
-- Ask for an early plan and visible progress. Executors post a short plan (items found, order,
-  current step) before long background work and a line after each stage; silent stretches make
-  the author chase status. If a delegate shows no concrete change after a reasonable interval,
-  re-scope or take the work over.
-- Handoff of a branch or worktree: on "stop, someone else takes over", the previous owner stops
-  all writes and commits at once and reports only the last commit and `git status`. The new owner
-  inspects uncommitted changes before continuing.
-- Shared worktrees: check the staging area before committing and commit your own files by path;
-  never sweep in a collaborator's staged or untracked changes.
-- Reports follow "what was done → how it was verified (the concrete method: cell-by-cell
-  recomputation, byte comparison, pixel measurement) → what the author still has to decide".
-- Hand over identifiers the next person can act on directly: commits, full image tags and
-  digests, run-set names, and which checks ran, were skipped, or only partly covered.
-- When an instruction conflicts with what the code or data shows (the brief names one
-  configuration, the raw runs show another), stop and report to both the author and the
-  collaborator; do not pick one and publish.
+- Ask for an early plan and visible progress. Executors post a short plan before long background
+  work and a line after each stage; silent stretches make the author chase status.
+- Handoff of a branch or worktree: on "stop, someone else takes over", stop all writes and commits
+  at once and report only the last commit and `git status`.
+- Shared worktrees: check the staging area before committing and commit your own files by path.
+- Reports follow "what was done → how it was verified → what the author still has to decide".
+- When an instruction conflicts with what the code or data shows, stop and report to both the
+  author and the collaborator; do not pick one and publish.

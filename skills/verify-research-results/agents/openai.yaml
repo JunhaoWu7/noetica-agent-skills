@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify Research Results"
+  short_description: "Freeze one set of numbers and keep the paper consistent"
+  default_prompt: "Use $verify-research-results on this project: ingest every experiment batch, prune intermediate artifacts, freeze one results snapshot, check tables, figures and prose against it, and hand off a package the release side can use."

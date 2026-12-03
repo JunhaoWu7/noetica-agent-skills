@@ -1,7 +1,7 @@
 # Stage 4 — Release code, models, data, and containers (private first)
 
-The type file says which artifacts this kind of work releases. Testing them is in
-`release-verification.md`.
+The type file says what this kind of work presents publicly. Checking the artifacts before
+they go public is in `pre-publish-checks.md`.
 
 ## Decide what goes where
 
@@ -35,7 +35,8 @@ branches, experiment scripts, configurations the paper does not describe, and lo
 - If integrity hashes or provenance fingerprints are not wanted in public, remove those fields and
   their checks in the public copy only; keep real computation, thresholds, and necessary format
   checks. Keep the internal frozen package unchanged.
-- After every such change, run the equivalence test in `release-verification.md`.
+- After every such change, prove the outputs did not change, using the criteria in
+  `pre-publish-checks.md`.
 - Audit that numeric constants in the code did not change (an AST pass over all source files is
   cheap).
 - Check git history, all refs, release assets, and LFS objects for data that must not be public.
@@ -152,7 +153,7 @@ branches, experiment scripts, configurations the paper does not describe, and lo
 ## Gate checklist
 
 - [ ] Repositories, models, datasets, and images exist privately and match the paper.
-- [ ] Tests from `release-verification.md` and the type file complete.
+- [ ] Checks in `pre-publish-checks.md` complete.
 - [ ] Per-asset license table and cards written; every file class has a distribution route the
       upstream terms allow.
 - [ ] Scans clean: no internal paths, hosts, tokens, internal version strings, or restricted data,
