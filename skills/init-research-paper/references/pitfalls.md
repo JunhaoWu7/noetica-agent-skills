@@ -16,3 +16,6 @@
 - Stating server paths from memory. Run `echo ~` on the server and copy the real path.
 - Reading another agent's transcript with Python on Windows: `-I` ignores `PYTHONIOENCODING`; use
   `-X utf8`.
+- Running `gh` over non-interactive ssh and getting an old system binary. Old `gh` (2.4) lacks
+  `--add-readme` and the `visibility` field. Use `bash -lc` and update `gh` per `code-repo.md`
+  instead of working around the old version.

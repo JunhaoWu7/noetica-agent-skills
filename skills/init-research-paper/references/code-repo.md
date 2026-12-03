@@ -7,13 +7,39 @@ the venue prefix. `ICML27-AI4VLA` → `AI4VLA`. The same name is used for the Gi
 for the folder under `~/code/`, so resubmitting to another venue never renames the code. Confirm
 the name with the author in Stage 0.
 
+## Prerequisite: a current gh
+
+Run `gh` through a login shell on the server (`bash -lc "gh ..."` over ssh): non-interactive ssh
+commands often lack `~/.local/bin` in PATH and pick up an old system `gh`. Check:
+
+```bash
+bash -lc 'which gh; gh --version | head -1; gh repo create --help | grep -c -- --add-readme'
+```
+
+If `--add-readme` is missing, the `gh` is too old for this flow. With the author's approval, install
+the latest release for the user only, without sudo and without touching the system package:
+
+```bash
+v=$(curl -sS https://api.github.com/repos/cli/cli/releases/latest | python3 -c 'import sys,json;print(json.load(sys.stdin)["tag_name"].lstrip("v"))')
+t=$(mktemp -d); cd "$t"; f=gh_${v}_linux_amd64.tar.gz
+curl -sSLO https://github.com/cli/cli/releases/download/v$v/$f
+curl -sSLO https://github.com/cli/cli/releases/download/v$v/gh_${v}_checksums.txt
+grep " $f\$" gh_${v}_checksums.txt | sha256sum -c -        # must print OK
+tar xzf "$f" && install -m 755 gh_${v}_linux_amd64/bin/gh ~/.local/bin/gh
+cd && rm -rf "$t"
+```
+
+If downloads from github.com time out, use the server's configured proxy for these commands only.
+Afterwards confirm `gh auth status` still works, back up `~/.gitconfig`, run `gh auth setup-git` so
+git's credential helper points at the new binary, and test with `git ls-remote` on an https remote.
+
 ## Check first
 
 On the server, check both places before creating anything:
 
 ```bash
 ls -d ~/code/<Idea> 2>/dev/null
-gh repo view <owner>/<Idea> --json name,isPrivate 2>/dev/null
+gh repo view <owner>/<Idea> --json name,visibility 2>/dev/null
 ```
 
 - Both exist: link them (see "Link" below); do not recreate.
@@ -23,32 +49,30 @@ gh repo view <owner>/<Idea> --json name,isPrivate 2>/dev/null
 
 ## Create: GitHub first, then clone into ~/code
 
-Create the private repository on GitHub, then clone it, so the local folder tracks the remote from
-the first commit. Confirming the name and the "create new" choice in Stage 0 is the approval;
+One command creates the private repository on GitHub with an initial commit on `main` and clones it
+into `~/code/<Idea>`. Confirming the name and the "create new" choice in Stage 0 is the approval;
 visibility stays private unless the author says otherwise.
 
 ```bash
-gh repo create <owner>/<Idea> --private --description "<one-line idea>"
-cd ~/code && gh repo clone <owner>/<Idea>     # → ~/code/<Idea>, an empty clone
-cd ~/code/<Idea> && git switch -c main        # empty clones start on the git default (often master)
+cd ~/code && gh repo create <owner>/<Idea> --private --add-readme --description "<one-line idea>" --clone
+cd ~/code/<Idea> && git status -sb            # main...origin/main
 ```
 
-Older `gh` (2.4 on Ubuntu 22.04) has no `--add-readme` and no `visibility` JSON field; the commands
-here work with it.
+Keep the description neutral: no author names or venue while the paper is under double-blind review.
 
-Then add and push the initial files:
+Then add the initial files and push:
 
 - `AGENTS.md` from `assets/code-repo/AGENTS.md`, filled;
 - `.gitignore` covering data, results, runs, checkpoints, virtual environments and `.env*`;
-- `README.md` with an anonymous byline while the paper is under double-blind review.
+- `README.md` replacing the generated one, with an anonymous byline while under review.
 
 ```bash
 git add AGENTS.md .gitignore README.md && git commit -m "Initialize <Idea> code repository"
-git push -u origin main                       # the first push makes main the default branch
+git push
 ```
 
 Gate: `git status -sb` shows `main...origin/main` with nothing pending, and
-`gh repo view <owner>/<Idea> --json isPrivate` reports `true`.
+`gh repo view <owner>/<Idea> --json visibility` reports `PRIVATE`.
 
 ## Existing repository
 
