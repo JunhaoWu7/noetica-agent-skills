@@ -13,7 +13,7 @@
   <a href="https://github.com/JunhaoWu7/noetica-agent-skills/actions/workflows/validate.yml"><img src="https://github.com/JunhaoWu7/noetica-agent-skills/actions/workflows/validate.yml/badge.svg" alt="Skill validation"></a>
   <img src="https://img.shields.io/badge/Codex-default-102A43" alt="Codex default">
   <img src="https://img.shields.io/badge/Claude_Code-supported-5E4B3C" alt="Claude Code supported">
-  <img src="https://img.shields.io/badge/Skills-5-2B8A7E" alt="5 agent skills">
+  <img src="https://img.shields.io/badge/Skills-10-2B8A7E" alt="10 agent skills">
 </p>
 
 ## Noetica 是什么
@@ -52,6 +52,11 @@ cd noetica-agent-skills
 | [`serve-web-over-ssh`](skills/serve-web-over-ssh/SKILL.md) | 在远程服务器私密预览报告或 Web UI | 持久服务、状态管理与 SSH 转发命令 |
 | [`start-research-paper`](skills/start-research-paper/SKILL.md) | 开新论文：Overleaf 项目 git 克隆到服务器、校验官方模板、拆成 `sec/` 结构、写 AGENTS.md 与写作指南、pdfLaTeX 版式检查、在 GitHub 建私有代码仓库并拉到 `~/code/<idea名>` | 与官方模板逐字节一致的论文仓库、协作与同步规则、编译检查脚本、论文与代码仓库的边界约定 |
 | [`launch-research-paper`](skills/launch-research-paper/SKILL.md) | 论文发布与推广：冻结结果、核对图表正文、arXiv 打包、开源代码/数据/镜像、项目主页、对外宣传 | 发布清单、一致性核对、干净源码包、私有到公开的上线流程与宣传文案 |
+| [`verify-research-results`](skills/verify-research-results/SKILL.md) | 实验跑完、数字定稿、重跑或新增种子、需要重建表格图表、改数后同步正文 | 一份可引用的核对过的数字，论文与之一致 |
+| [`literature-review`](skills/literature-review/SKILL.md) | 系统/范围/叙述式文献综述、可复现检索、筛选、引用核对 | 检索覆盖记录、PRISMA 流程、Markdown/PDF 综述 |
+| [`scientific-writing`](skills/scientific-writing/SKILL.md) | 写、改、审论文正文、声明、图表与投稿材料 | 证据出处可追溯的稿件、一致性与引用检查、作者与保密声明 |
+| [`systematic-debugging`](skills/systematic-debugging/SKILL.md) | 遇到 bug、测试失败、异常行为，在提出修复前 | 四阶段根因排查流程，先定位根因再改 |
+| [`verification-before-completion`](skills/verification-before-completion/SKILL.md) | 准备声称"完成/修复/通过"或提交 PR 之前 | 必须先跑验证命令并核对输出，才能下结论 |
 
 <p align="center">
   <img src="docs/images/noetica-workflow.svg" alt="Noetica turns a plain-language request into figures and HTML reports" width="100%">
@@ -138,10 +143,15 @@ git pull --ff-only
 .
 ├── skills/
 │   ├── generate-html-report/
-│   ├── start-research-paper/
 │   ├── launch-research-paper/
+│   ├── literature-review/
 │   ├── scientific-figure-making/
-│   └── serve-web-over-ssh/
+│   ├── scientific-writing/
+│   ├── serve-web-over-ssh/
+│   ├── start-research-paper/
+│   ├── systematic-debugging/
+│   ├── verification-before-completion/
+│   └── verify-research-results/
 ├── docs/images/                    # Noetica 品牌与工作流图片
 ├── scripts/validate-skills.py      # 全仓库 Skill 校验
 ├── tests/test-install.sh           # 双平台安装与冲突保护测试
@@ -179,3 +189,9 @@ git diff --check
 ## 来源说明
 
 `scientific-figure-making` 的方法规范经作者许可，从 [`figures4papers`](https://github.com/ChenLiu-1996/figures4papers) 的提交 `6790a93` 集成。本仓库保留了来源与修改范围说明，没有复制其 `figure_*` 案例脚本、图片或生成结果，也不会在安装时下载案例库。详情见 [`source.md`](skills/scientific-figure-making/references/source.md)。
+
+`literature-review`（v1.11）和 `scientific-writing`（v2.3）来自本地安装的 Codex Skill 副本，`SKILL.md` 标注作者为 K-Dense Inc.、许可证为 MIT。导入时未附带上游地址、提交号和许可证全文，因此上游仓库与具体版本尚未核实。详情见各自的 `references/source.md`。
+
+`systematic-debugging` 和 `verification-before-completion` 来自本地 Codex Skill 副本。前者在文中引用 `superpowers:` 系列 Skill，推测源自 superpowers 集合，但导入副本不含许可证、上游地址或版本信息，尚未核实。详情见各自的 `references/source.md`。
+
+上述四个 Skill 在公开发布前，需要补齐上游许可证与版权声明。
