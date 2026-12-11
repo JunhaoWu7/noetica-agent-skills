@@ -1,6 +1,6 @@
 ---
 name: launch-research-paper
-description: Take a verified research paper and its artifacts public — package it for arXiv, build the public repository, dataset, model, container, and project page, check everything before flipping visibility, and write the announcements. Use when preparing an arXiv upload or a camera-ready, cleaning and publishing a public copy of a code repository or dataset, building a project page or leaderboard page, or writing launch posts (X/Twitter, Xiaohongshu, WeChat, Zhihu).
+description: Take a verified research paper and its artifacts public — package it for arXiv, build the public repository, dataset, model, container, and project page, check everything before flipping visibility, and write the announcements. Use when preparing an arXiv upload or a camera-ready, cleaning and publishing public research artifacts, building a project or leaderboard page, writing launch posts, or submitting research to community directories and GitHub awesome lists.
 ---
 
 # Launch a Research Paper
@@ -61,6 +61,11 @@ or not covered, with evidence.
 Read `references/promotion.md`. Flip visibility in a fixed order (data → code and models → images →
 page → arXiv links → posts), verify every link from a logged-out browser, then publish
 announcements whose claims are copied from the paper.
+
+Include relevant community directories and GitHub awesome lists in the promotion plan. Use the
+discovery, submission, and follow-up workflow in `references/promotion.md`; a focused listing
+request does not require repeating the earlier release stages. An explicit instruction to submit
+to an agreed set of repositories authorizes that batch, including its forks, branches, and PRs.
 
 ## Delegating
 

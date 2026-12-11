@@ -24,8 +24,67 @@ differ from the paper.
 - WeChat moments and group chats: two or three short sentences and the links.
 - WeChat article / Zhihu: longer structured write-up — motivation, method, results with tables
   as images, findings, limitations, resources, citation.
-- Hugging Face Papers and community lists: submit the arXiv id, link the dataset and code.
+- Hugging Face Papers and community lists: use the discovery and submission workflow below.
 - Optional: short demo video or GIF, poster, slide deck, mailing lists, lab website news.
+
+## Community directories and GitHub awesome lists
+
+Treat relevant community listings as a promotion channel alongside social posts. For a full
+launch, proactively prepare a shortlist; for a focused listing request, work from the existing
+public paper, code, data, and project page.
+
+### Find useful destinations and check existing coverage
+
+- Search across the work's research topic, task, evaluation setting, and implementation community.
+  For a benchmark, this can include domain-specific paper lists, benchmark catalogs, and agent
+  evaluation or harness lists. Prefer reader fit, substantive maintenance, and a clear contribution
+  route. Record current stars as an audience proxy, not a quality score or a promise of traffic.
+- Inspect the live repository, its contribution instructions, and recent changes. Search the full
+  title, acronym, arXiv ID, and official URLs in the README, source catalog, and existing issues/PRs.
+  Check identifiers to distinguish similarly named work. Search-engine snippets alone do not
+  establish whether a project is listed.
+- Return a short ranked table: destination/link, why it fits, maintenance evidence, submission
+  route, and existing listing or pending request. Skip duplicate submissions; suggest corrections
+  to an existing entry only when needed. A paper page being indexed does not establish that it has
+  been selected for a platform's daily or featured feed.
+
+### Prepare and submit in each repository's format
+
+- A request to find channels authorizes research and drafts. A request to submit to the agreed
+  destinations authorizes the batch: prepare, validate, fork, push, and open the requested PRs
+  without asking again for each one. Existing authorization still applies after routine fixes.
+- Read `CONTRIBUTING`, repository instructions, issue/PR templates, and neighboring entries.
+  Adapt the category and explanation to the actual contribution: generating a simulation is
+  different from controlling a robot; a benchmark is different from a reconstruction method.
+  Keep publication dates, metric meanings, and reported results attached to their primary sources.
+- Add one concise entry per destination. Disclose the submitter's authorship or affiliation in
+  the PR body. Use official paper, repository, dataset, and project links as the format permits;
+  explain access restrictions when the entry could otherwise imply unrestricted data availability.
+- If the list is generated, edit its JSON/YAML source, run its documented generator and checks,
+  and include the required generated files. Keep unrelated entries and metadata out of the diff.
+  Preserve existing encoding and line endings; verify that a small addition has not rewritten
+  the whole file. Do not copy private project files into a submission checkout.
+- Verify links, uniqueness, placement, and the actual diff. Run the repository's relevant checks.
+  If a check fails on unrelated existing content, reproduce it on the unchanged base and describe
+  both results in the PR; do not claim a clean pass or weaken the validator to obtain one.
+- Use a separate contribution branch per destination and the upstream's correct base branch.
+  For multiline descriptions, use structured API input or a UTF-8 body file. Before retrying a
+  failed create call, check whether the fork, branch, or PR was already created.
+
+### Verify delivery and follow up
+
+- Keep a lightweight submission record with destination, category, issue/PR URL, submitted commit,
+  validation result, state, and last-checked time. Read back the remote PR to confirm its head,
+  body, and files match the intended submission. Report links and any unresolved limitations.
+- When asked for progress, check comments, reviews, inline requests, checks, and merge state for
+  every submitted destination, including directory issues. Distinguish pending, changes requested,
+  merged, and closed without acceptance. Automated labels and notification emails are not human
+  reviews; a successful merge is stronger evidence than an acknowledgement. For directory issues,
+  confirm the actual catalog entry when claiming inclusion.
+- Handle requested corrections within the authorized submission scope. A rejected or out-of-scope
+  submission should be reported without repeated reposting or pressure. Perform later checks on
+  request or through an explicitly requested monitoring schedule; do not promise unattended follow-up
+  unless it has actually been arranged.
 
 ## Writing the copy
 
@@ -91,6 +150,7 @@ differ from the paper.
   project pages but forbid mentioning the submission. Never name the venue in posts, videos, or
   page text while the work is under review.
 - Credit data sources and licenses as the paper does.
-- Get the author's approval on every post before publishing; schedule posts at times the target
-  audience is active (an evening slot in China overlaps the US East Coast morning).
+- Get the author's approval for public posts or submissions; an explicit batch submission
+  instruction supplies that approval for the agreed destinations. Schedule social posts at times
+  the target audience is active (an evening slot in China overlaps the US East Coast morning).
 - Track questions and issues after launch and answer them from the paper.
